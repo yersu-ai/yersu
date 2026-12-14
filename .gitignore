@@ -1,0 +1,28 @@
+# Rust
+/target/
+
+# Python (ml/)
+ml/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Eval results and model artifacts (large, local)
+results/
+*.gguf
+*.safetensors
+
+# AI delegation run logs (local only)
+.ai/runs/*
+!.ai/runs/.gitkeep
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
