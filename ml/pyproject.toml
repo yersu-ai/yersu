@@ -1,0 +1,14 @@
+[project]
+name = "yersu-ml"
+version = "0.0.0"
+description = "Yersu data and model pipeline: source ingestion and LoRA fine-tuning."
+license = "Apache-2.0"
+# Pinned to 3.12: the most widely supported version for ML wheels (MLX, PyTorch). See .python-version.
+requires-python = ">=3.12,<3.13"
+# No heavy dependencies yet. Each new one must be justified against the 16 GB memory budget (RFC-0002).
+dependencies = []
+
+[tool.uv]
+# Not an installable package: ingest/ and finetune/ are run as modules from this directory,
+# e.g. `uv run python -m ingest`.
+package = false
