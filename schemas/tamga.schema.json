@@ -17,14 +17,14 @@
       "minLength": 1
     },
     "subject": {
-      "description": "What the entry is about, chosen by the user, e.g. 'balkon-domates-1'.",
+      "description": "What the entry is about, chosen by the user, e.g. 'balcony-tomato-1'.",
       "type": "string",
       "minLength": 1
     },
     "pack": {
-      "description": "Optional knowledge pack reference as '<category>/<id>', e.g. 'ekin/domates'.",
+      "description": "Optional knowledge pack reference as '<category>/<id>', e.g. 'crop/tomato'.",
       "type": "string",
-      "pattern": "^(ekin|hayvan)/[a-z0-9][a-z0-9-]*$"
+      "pattern": "^(crop|livestock)/[a-z0-9][a-z0-9-]*$"
     },
     "recorded_at": {
       "description": "When the event happened, RFC 3339 date-time with offset.",
@@ -45,7 +45,7 @@
       "description": "What happened. The 'type' field selects the variant.",
       "oneOf": [
         {
-          "title": "Sowing (ekim)",
+          "title": "Sowing",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,
@@ -56,17 +56,17 @@
           }
         },
         {
-          "title": "Transplanting (şaşırtma)",
+          "title": "Transplanting",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,
           "properties": {
             "type": { "const": "transplanting" },
-            "container": { "description": "Where it was moved, e.g. '20 L saksı'.", "type": "string" }
+            "container": { "description": "Where it was moved, e.g. '20 L pot'.", "type": "string" }
           }
         },
         {
-          "title": "Watering (sulama)",
+          "title": "Watering",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,
@@ -76,7 +76,7 @@
           }
         },
         {
-          "title": "Fertilizing (gübreleme)",
+          "title": "Fertilizing",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,
@@ -86,17 +86,17 @@
           }
         },
         {
-          "title": "Pruning (budama)",
+          "title": "Pruning",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,
           "properties": {
             "type": { "const": "pruning" },
-            "part": { "description": "What was pruned, e.g. 'koltuk dalı'.", "type": "string" }
+            "part": { "description": "What was pruned, e.g. 'side shoots'.", "type": "string" }
           }
         },
         {
-          "title": "Observation (gözlem)",
+          "title": "Observation",
           "type": "object",
           "required": ["type", "text"],
           "additionalProperties": false,
@@ -104,7 +104,7 @@
             "type": { "const": "observation" },
             "text": { "description": "What the user saw.", "type": "string", "minLength": 1 },
             "tags": {
-              "description": "Short tags, e.g. 'yaprak-sararmasi'.",
+              "description": "Short tags, e.g. 'yellow-leaves'.",
               "type": "array",
               "items": { "type": "string", "minLength": 1 }
             },
@@ -112,7 +112,7 @@
           }
         },
         {
-          "title": "Harvest (hasat)",
+          "title": "Harvest",
           "type": "object",
           "required": ["type"],
           "additionalProperties": false,

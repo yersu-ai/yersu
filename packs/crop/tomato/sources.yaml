@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/sources.schema.json
 #
-# Sources for the tomato (domates) pack: SKELETON.
+# Sources for the tomato pack: SKELETON.
 # TODO: add real sources. License tiers: docs/rfc/0004-data-and-sources.md
 schema_version: 1
 sources:

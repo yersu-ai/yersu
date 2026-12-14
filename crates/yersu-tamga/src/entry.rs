@@ -69,7 +69,7 @@ mod tests {
         let json = r#"{
             "schema_version": 1,
             "id": "e-1",
-            "subject": "balkon-domates-1",
+            "subject": "balcony-tomato-1",
             "recorded_at": "2026-05-01T09:00:00+03:00",
             "event": { "type": "watering", "amount_ml": 500.0 }
         }"#;

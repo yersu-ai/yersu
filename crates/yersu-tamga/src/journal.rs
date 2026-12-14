@@ -48,7 +48,7 @@ mod tests {
         Entry {
             schema_version: 1,
             id: id.into(),
-            subject: "balkon-domates-1".into(),
+            subject: "balcony-tomato-1".into(),
             pack: None,
             recorded_at: "2026-05-01T09:00:00+03:00".into(),
             event: Event::Watering { amount_ml: None },
@@ -70,10 +70,10 @@ mod tests {
         let mut journal = Journal::new();
         journal.append(entry("e-1")).unwrap();
         let mut other = entry("e-2");
-        other.subject = "balkon-biber-1".into();
+        other.subject = "balcony-pepper-1".into();
         journal.append(other).unwrap();
         let ids: Vec<&str> = journal
-            .for_subject("balkon-domates-1")
+            .for_subject("balcony-tomato-1")
             .map(|e| e.id.as_str())
             .collect();
         assert_eq!(ids, vec!["e-1"]);

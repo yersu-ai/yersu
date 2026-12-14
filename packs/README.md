@@ -9,24 +9,30 @@ is enough.
 
 ```
 packs/
-└── <category>/            ekin (crops) or hayvan (animals)
-    └── <id>/              Turkish, lowercase, ASCII, hyphenated: domates (tomato), keci (goat), cilek
+└── <category>/            crop or livestock
+    └── <id>/              English, lowercase, ASCII, hyphenated: tomato, goat, strawberry
         ├── pack.yaml      facts      (schema: schemas/pack.schema.json)
         └── sources.yaml   sources    (schema: schemas/sources.schema.json)
 ```
 
-Example skeleton: [`ekin/domates/`](ekin/domates/).
+Example skeleton: [`crop/tomato/`](crop/tomato/).
 
 ## How to write a fact
 
 ```yaml
 facts:
-  - id: saksi-hacmi           # unique within the pack
-    topic: saksi              # short topic slug: isik (light), sulama (watering), toprak (soil), saksi (pot), hasat (harvest)...
+  - id: pot-volume            # unique within the pack
+    topic: pot                # short English topic slug: light, watering, soil, pot, harvest...
     statement: "..."          # ONE claim, in your own words
     sources: [source-id]      # at least one source from sources.yaml
     sensitive: false          # true for health/medicine topics
+    lang: tr                  # only if the statement is not in English
 ```
+
+**Languages.** Write facts in English if you can. If your own language is easier, write in it and set `lang`
+(`tr`, `de`, `pt-BR`, ...): a good fact in your language beats a poor one in English. Add the crop's name in your
+language under `names.common`. Many facts depend on climate (sowing dates, for example); until region tagging is
+designed ([RFC-0004](../docs/rfc/0004-data-and-sources.md)), name the region in the statement.
 
 - One fact, one claim. Write short, separate facts instead of long paragraphs; RAG finds them better.
 - If you give a number, make sure it appears exactly like that in the source. Do not guess.
@@ -56,8 +62,8 @@ only the reviewer advances the status.
 ## Validation
 
 ```sh
-uvx --from check-jsonschema check-jsonschema --schemafile schemas/pack.schema.json packs/ekin/domates/pack.yaml
-uvx --from check-jsonschema check-jsonschema --schemafile schemas/sources.schema.json packs/ekin/domates/sources.yaml
+uvx --from check-jsonschema check-jsonschema --schemafile schemas/pack.schema.json packs/crop/tomato/pack.yaml
+uvx --from check-jsonschema check-jsonschema --schemafile schemas/sources.schema.json packs/crop/tomato/sources.yaml
 ```
 
 Detailed contribution process: [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -12,24 +12,29 @@
       "const": 1
     },
     "id": {
-      "description": "Pack id, equal to its directory name (e.g. 'domates' in packs/ekin/domates). Turkish, lowercase ASCII, digits, hyphens.",
+      "description": "Pack id, equal to its directory name (e.g. 'tomato' in packs/crop/tomato). English, lowercase ASCII, digits, hyphens.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
     "category": {
-      "description": "Top-level directory under packs/: 'ekin' (crops) or 'hayvan' (animals).",
+      "description": "Top-level directory under packs/: 'crop' (plants) or 'livestock' (farm animals).",
       "type": "string",
-      "enum": ["ekin", "hayvan"]
+      "enum": ["crop", "livestock"]
     },
     "names": {
-      "description": "Names used to find the pack.",
+      "description": "Names used to find the pack, in any language.",
       "type": "object",
-      "required": ["tr"],
+      "required": ["common"],
       "additionalProperties": false,
       "properties": {
-        "tr": { "description": "Turkish common name.", "type": "string", "minLength": 1 },
-        "en": { "description": "English common name.", "type": "string", "minLength": 1 },
-        "scientific": { "description": "Scientific (Latin) name.", "type": "string", "minLength": 1 }
+        "scientific": { "description": "Scientific (Latin) name.", "type": "string", "minLength": 1 },
+        "common": {
+          "description": "Common names keyed by language code (BCP 47 style: en, tr, de, pt-BR). English is required.",
+          "type": "object",
+          "required": ["en"],
+          "propertyNames": { "$ref": "#/$defs/lang" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "status": {
@@ -47,6 +52,12 @@
     }
   },
   "$defs": {
+    "lang": {
+      "title": "Language code",
+      "description": "Lowercase ISO 639 language code, optionally followed by an uppercase region: en, tr, de, pt-BR.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
     "fact": {
       "title": "Fact",
       "description": "One claim, in our own words, backed by at least one source.",
@@ -75,6 +86,10 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+        },
+        "lang": {
+          "description": "Language of the statement. Omit for English (the default). Write in your own language if that is easier; retrieval is multilingual.",
+          "$ref": "#/$defs/lang"
         },
         "sensitive": {
           "description": "Health or medicine related. The agent must not give exact doses or numbers for these and must refer to an expert.",

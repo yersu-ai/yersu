@@ -1,13 +1,15 @@
 //! Knowledge packs, matching `schemas/pack.schema.json`.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 /// Top-level directory under `packs/`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PackCategory {
-    Ekin,
-    Hayvan,
+    Crop,
+    Livestock,
 }
 
 /// Review state of a pack.
@@ -23,11 +25,28 @@ pub enum PackStatus {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PackNames {
-    pub tr: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub en: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scientific: Option<String>,
+    pub common: CommonNames,
+}
+
+/// Common names by language code. English is required; any other language is optional.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CommonNames {
+    pub en: String,
+    /// Other languages, keyed by language code (`tr`, `de`, `pt-BR`, ...).
+    #[serde(flatten)]
+    pub other: BTreeMap<String, String>,
+}
+
+impl CommonNames {
+    /// Name in `lang`, falling back to English.
+    pub fn get(&self, lang: &str) -> &str {
+        if lang == "en" {
+            return &self.en;
+        }
+        self.other.get(lang).map_or(&self.en, String::as_str)
+    }
 }
 
 /// One claim, in our own words, backed by at least one source.
@@ -41,6 +60,9 @@ pub struct Fact {
     /// Health or medicine related: no exact doses or numbers, refer to an expert.
     #[serde(default)]
     pub sensitive: bool,
+    /// Language of `statement` as a language code; `None` means English.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
 }
 
 /// A sourced knowledge pack about one crop or animal.
@@ -58,11 +80,11 @@ pub struct Pack {
 }
 
 impl Pack {
-    /// Pack key `"<category>/<id>"`, e.g. `"ekin/domates"`.
+    /// Pack key `"<category>/<id>"`, e.g. `"crop/tomato"`.
     pub fn key(&self) -> String {
         let category = match self.category {
-            PackCategory::Ekin => "ekin",
-            PackCategory::Hayvan => "hayvan",
+            PackCategory::Crop => "crop",
+            PackCategory::Livestock => "livestock",
         };
         format!("{category}/{}", self.id)
     }
@@ -71,26 +93,31 @@ impl Pack {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use super::{Fact, Pack, PackCategory, PackNames, PackStatus};
+    use std::collections::BTreeMap;
+
+    use super::{CommonNames, Fact, Pack, PackCategory, PackNames, PackStatus};
 
     fn sample_pack() -> Pack {
         Pack {
             schema_version: 1,
-            id: "domates".into(),
-            category: PackCategory::Ekin,
+            id: "tomato".into(),
+            category: PackCategory::Crop,
             names: PackNames {
-                tr: "Domates".into(),
-                en: None,
                 scientific: None,
+                common: CommonNames {
+                    en: "Tomato".into(),
+                    other: BTreeMap::from([("tr".to_owned(), "Domates".to_owned())]),
+                },
             },
             status: PackStatus::Draft,
             summary: None,
             facts: vec![Fact {
-                id: "isik-1".into(),
-                topic: "isik".into(),
-                statement: "Tomatoes need direct sun.".into(),
-                sources: vec!["kaynak-1".into()],
+                id: "example-fact".into(),
+                topic: "example".into(),
+                statement: "Example statement.".into(),
+                sources: vec!["example-source".into()],
                 sensitive: false,
+                lang: None,
             }],
         }
     }
@@ -111,7 +138,25 @@ mod tests {
 
     #[test]
     fn key_is_category_slash_id() {
-        assert_eq!(sample_pack().key(), "ekin/domates");
+        assert_eq!(sample_pack().key(), "crop/tomato");
+    }
+
+    #[test]
+    fn common_names_round_trip_and_fall_back_to_english() {
+        let json = r#"{"en": "Tomato", "tr": "Domates", "pt-BR": "Tomate"}"#;
+        let names: CommonNames = serde_json::from_str(json).unwrap();
+        assert_eq!(names.get("tr"), "Domates");
+        assert_eq!(names.get("pt-BR"), "Tomate");
+        assert_eq!(names.get("de"), "Tomato");
+        let back: CommonNames =
+            serde_json::from_value(serde_json::to_value(&names).unwrap()).unwrap();
+        assert_eq!(back, names);
+    }
+
+    #[test]
+    fn english_common_name_is_required() {
+        let json = r#"{"tr": "Domates"}"#;
+        assert!(serde_json::from_str::<CommonNames>(json).is_err());
     }
 
     #[test]
@@ -119,7 +164,7 @@ mod tests {
         let raw = include_str!("../../../schemas/pack.schema.json");
         let schema: serde_json::Value = serde_json::from_str(raw).unwrap();
 
-        let categories: Vec<String> = [PackCategory::Ekin, PackCategory::Hayvan]
+        let categories: Vec<String> = [PackCategory::Crop, PackCategory::Livestock]
             .iter()
             .map(serialized)
             .collect();

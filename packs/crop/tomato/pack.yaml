@@ -1,14 +1,15 @@
 # yaml-language-server: $schema=../../../schemas/pack.schema.json
 #
-# Tomato (domates) knowledge pack: SKELETON.
+# Tomato knowledge pack: SKELETON.
 # Nothing in this file is real farming knowledge yet.
 # TODO: fill with sourced facts. Rules: packs/README.md
 schema_version: 1
-id: domates
-category: ekin
+id: tomato
+category: crop
 names:
-  tr: Domates
-  en: Tomato
+  common:
+    en: Tomato
+    tr: Domates
 status: draft
 summary: "TODO: fill with sourced facts. Growing tomatoes in pots on a balcony."
 facts:
@@ -17,3 +18,9 @@ facts:
     topic: example
     statement: "TODO: fill with a sourced fact (one claim, in our own words)."
     sources: [example-source]
+  # A fact written in another language sets `lang` (omit it for English).
+  - id: example-fact-tr
+    topic: example
+    statement: "TODO: kaynaklı bir olgu ile doldurulacak."
+    sources: [example-source]
+    lang: tr
