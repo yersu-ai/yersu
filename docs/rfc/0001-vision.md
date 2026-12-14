@@ -8,7 +8,7 @@
 
 Yersu is a farming assistant/agent that runs entirely locally with open-source models.
 Its name comes from the "Yer-Sub" ("sacred earth and water") concept in the Orkhon inscriptions.
-It answers the user in Turkish, grounds every piece of information it gives in a source and
+It answers the user in their own language, works for any country and climate, grounds every piece of information it gives in a source and
 keeps the farmer's data on their device. Models run locally via Ollama; the target hardware is
 an Apple M2 Pro with 16 GB of unified memory. The project is Apache-2.0 licensed;
 it is developed on GitHub under yersu-ai/yersu and on Hugging Face under the yersu organization.
@@ -18,7 +18,7 @@ The first goal is to accompany a user who wants to grow tomatoes on a balcony fr
 
 Farming knowledge today is scattered: in forums, brochures, videos and
 experts' heads. Most of this knowledge is closed source or dependent on cloud
-services. There is no farming assistant that speaks Turkish, works without
+services. There is no farming assistant that speaks the farmer's language, works without
 internet and shows the source of every recommendation. Yet the farmer's data
 (their field, location, growing history) should stay with them, not in a cloud
 service's database.
@@ -50,6 +50,10 @@ rules for packs are defined in [RFC-0004](0004-data-and-sources.md).
    inspect them, contribute and run them on their own device.
 4. Health boundary: on health topics (medicine doses etc.) no exact numbers are
    given; the user is referred to an expert.
+5. International: Yersu is not tied to one country. It answers in the user's
+   language and uses tools that work for any location (e.g. Open-Meteo). Turkish
+   is the first test language because the project starts there; packs use English
+   ids and may contain facts in any language (see [RFC-0004](0004-data-and-sources.md)).
 
 ### First use scenario
 
@@ -82,7 +86,7 @@ Short-term technical phases:
 
 - Phase 0: foundation and RFCs (including these documents).
 - Phase 0.5: folder and crate skeletons, schemas (no logic; an empty structure that compiles).
-- Phase 1: yersu-eval (a 30-question Turkish farming question set and tool calling
+- Phase 1: yersu-eval (a 30-question farming question set, Turkish first, and tool calling
   tests). Model selection is based on this evaluation
   (see [RFC-0003](0003-model-strategy.md)).
 
@@ -112,11 +116,14 @@ Short-term technical phases:
   It conflicts with the local and privacy principles.
 - Just an information site/wiki: it would lack the agent's abilities to
   personalize to conditions, remind and manage the process.
-- Adapting a general-purpose assistant to farming: without Turkish farming
+- Adapting a general-purpose assistant to farming: without local farming
   terminology, source discipline and domain packs, the principles cannot be
   guaranteed.
 
 ## Open questions
+
+- In which order are languages added after Turkish and English? Who reviews packs
+  written in a language the maintainers do not speak?
 
 - What will the community communication channel be? TODO: to be decided.
 - Who will run the pack review process? Will it start with one person and be

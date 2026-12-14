@@ -26,16 +26,16 @@ cost. A single base model + LoRA family keeps this cost small.
 Also, because of the project's sourced knowledge principle, knowledge should
 not be embedded in the model's weights: knowledge comes from packs (RAG) and
 tools, with its source (see [RFC-0004](0004-data-and-sources.md)). The model's
-job is to use this knowledge correctly, call tools and explain in plain
-Turkish.
+job is to use this knowledge correctly, call tools and explain plainly in
+the user's language.
 
 ## Design
 
 ### A single base model and a LoRA family
 
 - One base model is chosen; LoRA adapters are trained per domain/task.
-- Naming: `yersu-<domain>-<size>`. Examples: `yersu-balkon-12b` (balcony),
-  `yersu-keci-12b` (`keci`, goat).
+- Naming: `yersu-<domain>-<size>`. Examples: `yersu-balcony-12b`,
+  `yersu-goat-12b`.
 - Publication: under the `yersu/` organization on Hugging Face.
 - Model cards and Ollama Modelfiles are kept in the repo under `models/`;
   every published model's card and run recipe become traceable in the repo.
@@ -45,7 +45,7 @@ Turkish.
 There are two candidates. The properties below are expectations, not measured
 results; the final choice will be made with yersu-eval results.
 
-- Gemma 4 12B: expected to be strong in Turkish and multimodal (image etc.)
+- Gemma 4 12B: expected to be strong in multilingual (including Turkish) and multimodal (image etc.)
   input. Could be an advantage for the later camera phase.
 - Qwen3.5-9B: expected to be fast and strong at tool calling.
   Could be an advantage for the agent loop.
@@ -57,7 +57,8 @@ effect of base model licenses on derived models is in the open questions.
 
 yersu-eval measures:
 
-- Answer quality on Turkish farming questions (a 30-question set, Phase 1).
+- Answer quality on farming questions in several languages (a 30-question set, Phase 1; Turkish first,
+  every question tagged with its language).
 - Tool calling accuracy: is the right tool called with the right parameters?
 - Source citation: do answers rest on pack sources?
 - Fabrication rate: does it produce links, prices or numbers without sources?
@@ -75,9 +76,9 @@ goes stale and its source cannot be shown. That is why knowledge comes from
 RAG, with sources. Fine-tuning is done only for the following purposes, and
 only if eval shows it is needed:
 
-- Style: plain Turkish, an explanation a non-technical reader can understand.
+- Style: plain language in the user's language, an explanation a non-technical reader can understand.
 - Tool use format: consistency of tool calling calls.
-- Turkish farming terminology.
+- Farming terminology in the supported languages.
 
 So the order: RAG + tools are set up, eval is run, and if the gap is only in
 these three areas, LoRA training comes onto the agenda.
@@ -106,7 +107,7 @@ feed back into the model/quantization choice.
 
 ## Open questions
 
-- Which embedding model? How will its Turkish performance and memory footprint
+- Which embedding model? How will its multilingual (cross-language) performance and memory footprint
   be measured? TODO: a candidate list will be prepared.
 - What quantization level (is the 4-bit assumption enough, or is higher
   precision needed)?

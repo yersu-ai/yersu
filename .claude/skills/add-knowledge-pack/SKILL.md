@@ -6,10 +6,10 @@ description: Add or extend a sourced knowledge pack under packs/<category>/<id>/
 # Add a knowledge pack
 
 Rules: `packs/README.md`, licensing: `docs/rfc/0004-data-and-sources.md`.
-Schemas: `schemas/pack.schema.json`, `schemas/sources.schema.json`. Example: `packs/ekin/domates/`.
+Schemas: `schemas/pack.schema.json`, `schemas/sources.schema.json`. Example: `packs/crop/tomato/`.
 
-1. Location: `packs/<category>/<id>/` with `category` in `ekin | hayvan`, `id` Turkish lowercase ASCII with hyphens
-   (`domates`, `keci`). `pack.yaml` `id` and `category` must match the path.
+1. Location: `packs/<category>/<id>/` with `category` in `crop | livestock`, `id` English lowercase ASCII with
+   hyphens (`tomato`, `goat`). Names in other languages go in `names.common` (`en` required). `pack.yaml` `id` and `category` must match the path.
 2. Sources first. Each entry in `sources.yaml` needs `id`, `title`, `license_tier`, `accessed` ("YYYY-MM-DD", quoted);
    `license` is required for `open`. Pick the tier honestly:
    - `open`: may summarise with attribution.

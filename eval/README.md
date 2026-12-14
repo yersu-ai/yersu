@@ -1,6 +1,7 @@
 # eval/: eval questions
 
-`questions.toml` is the Turkish question set used to compare candidate models. `crates/yersu-eval` reads this file,
+`questions.toml` is the multilingual question set (Turkish first; every question has a `lang`) used to compare
+candidate models. `crates/yersu-eval` reads this file,
 asks each question to the models in Ollama through yersu-core, and writes the results under `results/`
 (`results/` is not committed to git).
 

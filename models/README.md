@@ -7,7 +7,7 @@ Planned structure ([RFC-0003](../docs/rfc/0003-model-strategy.md)):
 
 ```
 models/
-└── yersu-balkon-12b/
+└── yersu-balcony-12b/
     ├── Modelfile      base model + LoRA adapter + system prompt (Ollama recipe)
     └── README.md      model card: base model and its license, training data, eval results, limitations
 ```

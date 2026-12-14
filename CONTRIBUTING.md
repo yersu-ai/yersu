@@ -18,7 +18,7 @@ task). You can contribute without writing code; in fact the most valuable contri
 
 Guide: [packs/README.md](packs/README.md). Summary:
 
-1. Create `pack.yaml` and `sources.yaml` under `packs/<ekin|hayvan>/<id>/`, or add to an existing pack.
+1. Create `pack.yaml` and `sources.yaml` under `packs/<crop|livestock>/<id>/`, or add to an existing pack.
 2. Write the sources first, then the facts. Each fact is a single claim, in your own words, with at least one source.
 3. Choose the source's license tier honestly (`open`, `free_copyrighted`, `paywalled`); the rules are in
    [RFC-0004](docs/rfc/0004-data-and-sources.md). Do not copy copyrighted text.

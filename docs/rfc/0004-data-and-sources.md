@@ -98,10 +98,19 @@ For the place of tools in the architecture, see
   information; the user's location, log or photos cannot be subject to pack
   review and publication.
 
+### Languages
+
+- Pack directories, ids, topics and all schema keys are English (`packs/crop/tomato`).
+- Common names live in `names.common`, keyed by language code; English is required (`en: Tomato, tr: Domates`).
+- Facts are written in English by default. A contributor may write in their own language and set `lang`
+  (`lang: tr`). Retrieval uses a multilingual embedding model, so a question in one language can find a fact
+  written in another; the agent answers in the user's language.
+- Sources may be in any language.
+
 ## Alternatives
 
 - Using only openly licensed sources: legally the cleanest path, but a
-  significant part of Turkish farming knowledge is not openly licensed; the
+  significant part of farming knowledge in many languages is not openly licensed; the
   knowledge base would stay narrow. Tiers 2 and 3 close this gap with
   citation, without copying.
 - Crawling the web live (no packs, a search for every question): knowledge
@@ -117,8 +126,12 @@ For the place of tools in the architecture, see
   defined; will it start with one person?
 - How will broken links be checked periodically (frequency, tool, what happens
   to facts with broken links)? TODO: to be decided.
-- What is the license status of official farming publications in Turkey?
+- What is the license status of official farming publications in each country (starting with Turkey)?
   TODO: to be researched per publisher; no assumptions will be made.
+- Many facts depend on climate (e.g. sowing dates). How are facts scoped to a region: Köppen climate zones,
+  hardiness zones, countries? TODO: decide after Phase 1; until then such facts name their region in the
+  statement.
+- Can sources in one language back a fact written in another? (Assumed yes, if the reviewer can read both.)
 - How do summaries derived from CC-BY-SA sources affect the pack license?
   Will packs be published under a separate license or under the same license
   as the source?

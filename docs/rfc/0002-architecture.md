@@ -39,7 +39,7 @@ yersu/
 └── .ai/             AI delegation tasks and logs (RFC-0005)
 ```
 
-Pack categories are for now `ekin` (crops) and `hayvan` (animals). The first pack is `packs/ekin/domates` (tomato).
+Pack categories are for now `crop` and `livestock`. The first pack is `packs/crop/tomato`.
 
 ### Crates
 
@@ -112,8 +112,8 @@ source (URL/PDF) ─ ml/ingest ─> draft facts ─ human review ─> packs/*.ya
 - `schemas/tamga.schema.json` ↔ `yersu_tamga::{Entry, Event}`
 
 The schema and the Rust type change in the same commit. Rust tests check that the enum values in the schema match
-the Rust enums exactly. Field names and enum values are in English; pack directories and ids (`ekin/domates`) are
-in Turkish. Dates are kept as text for now (`YYYY-MM-DD`, RFC 3339); the choice of a date library is an open
+the Rust enums exactly. Field names, enum values, pack directories and ids (`crop/tomato`) are in English;
+names in other languages live in `names.common` and facts may set `lang`. Dates are kept as text for now (`YYYY-MM-DD`, RFC 3339); the choice of a date library is an open
 question.
 
 ### Memory budget

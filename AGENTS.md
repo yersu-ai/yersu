@@ -42,11 +42,13 @@ Dependency direction (no cycles): `types` <- `tools`, `bitig`, `tamga` <- `core`
 - Rust edition 2024, stable toolchain. Libraries use `thiserror`; binaries use `anyhow`.
 - Workspace dependencies only (`dep = { workspace = true }`); add new ones to the root `Cargo.toml`.
 - Every crate root starts with a `//!` doc: what the crate does and what it does not do.
-- Identifiers, schema keys and enum values in English. Pack directory/ids (`ekin/domates`) in Turkish.
+- Identifiers, schema keys, enum values and pack directories/ids (`crop/tomato`) in English.
+- Yersu is international: never assume one country, climate or language. User-facing answers use the user's language.
 - No `unwrap()`/`expect()` outside tests and `main` setup. No `todo!()` in committed code.
 - Rust types and `schemas/*.json` must stay in sync; change both in the same commit.
 - Language: all documentation, comments, RFCs and READMEs in English. Turkish only for proper names
-  (Yersu, Yer-Sub, bitig, tamga, imece), pack directories/ids, and Turkish user input in eval prompts and tests.
+  (Yersu, Yer-Sub, bitig, tamga, imece). User input in eval prompts, tests and non-English pack facts (`lang`)
+  may be in any language.
 - Do not use the em dash character in docs; use commas, colons or parentheses.
 
 ## Checks (must pass before handing work back)

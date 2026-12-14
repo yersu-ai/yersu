@@ -33,7 +33,7 @@ image understanding → health triage and finding a vet → drones, someday.
 | `ml/` | Python pipeline (uv): source ingestion, LoRA fine-tuning |
 | `models/` | Ollama Modelfiles and model cards |
 | `eval/` | Evaluation questions for comparing models |
-| `docs/rfc/` | Design documents (Turkish) |
+| `docs/rfc/` | Design documents (RFCs) |
 
 ## Getting started (developers)
 

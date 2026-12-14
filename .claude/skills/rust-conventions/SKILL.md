@@ -20,7 +20,7 @@ description: Rust conventions for the Yersu workspace (crate layout, dependency 
 - Async: none yet. When it arrives (RFC-0002 open question): tokio, multi-thread runtime only in binaries,
   libraries stay runtime-agnostic where possible.
 - Naming: types `UpperCamelCase`, modules/functions `snake_case`, serde values `snake_case` (or `lowercase` for
-  single words). English identifiers and comments; Turkish only for project names (bitig, tamga) and pack ids.
+  single words). English identifiers and comments; Turkish only for project names (bitig, tamga).
 - Serde types that mirror `schemas/*.json`: `deny_unknown_fields`, `Option` fields with
   `#[serde(default, skip_serializing_if = "Option::is_none")]`. Change schema and type in the same commit; keep the
   enum-vs-schema tests passing.
