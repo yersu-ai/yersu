@@ -5,7 +5,7 @@ description: Add or extend a sourced knowledge pack under packs/<category>/<id>/
 
 # Add a knowledge pack
 
-Rules: `packs/README.md`, licensing: `docs/rfc/0004-veri-ve-kaynaklar.md`.
+Rules: `packs/README.md`, licensing: `docs/rfc/0004-data-and-sources.md`.
 Schemas: `schemas/pack.schema.json`, `schemas/sources.schema.json`. Example: `packs/ekin/domates/`.
 
 1. Location: `packs/<category>/<id>/` with `category` in `ekin | hayvan`, `id` Turkish lowercase ASCII with hyphens

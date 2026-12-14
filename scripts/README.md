@@ -1,15 +1,15 @@
-# scripts/: yardımcı betikler
+# scripts/: helper scripts
 
-| Betik | Ne yapar |
+| Script | What it does |
 |---|---|
-| `qwen-task.sh` | `.ai/tasks/NNN-*.md` görev dosyasını Qwen Code'a (headless) verir, çıktıyı `.ai/runs/NNN.log`'a ekler, Qwen'in çıkış kodunu korur. |
+| `qwen-task.sh` | Feeds the `.ai/tasks/NNN-*.md` task file to Qwen Code (headless), appends the output to `.ai/runs/NNN.log`, preserves Qwen's exit code. |
 
 ```sh
-scripts/qwen-task.sh .ai/tasks/001-ornek.md
-QWEN_MODEL=... scripts/qwen-task.sh .ai/tasks/001-ornek.md    # isteğe bağlı model seçimi
+scripts/qwen-task.sh .ai/tasks/001-example.md
+QWEN_MODEL=... scripts/qwen-task.sh .ai/tasks/001-example.md    # optional model selection
 ```
 
-Varsayılan onay modu `auto-edit`: Qwen dosya düzenleyebilir ama shell komutu çalıştıramaz. Protokol:
-[RFC-0005](../docs/rfc/0005-ai-destekli-gelistirme.md).
+The default approval mode is `auto-edit`: Qwen can edit files but cannot run shell commands. Protocol:
+[RFC-0005](../docs/rfc/0005-ai-assisted-development.md).
 
-Kim katkı verir: herkes. Betikler `bash`, `set -euo pipefail` ile, başında kullanım açıklamasıyla yazılır.
+Who contributes: everyone. Scripts are written in `bash`, with `set -euo pipefail` and a usage description at the top.

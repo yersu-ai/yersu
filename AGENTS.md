@@ -7,7 +7,7 @@ Role-specific files: `CLAUDE.md` (orchestrator), `QWEN.md` (worker).
 
 Yersu is a fully local, open-source farming assistant/agent (Apache-2.0).
 First target: balcony tomatoes. Models run locally via Ollama on an Apple M2 Pro with 16 GB RAM.
-Architecture: `docs/rfc/0002-mimari.md`. Vision: `docs/rfc/0001-vizyon.md`.
+Architecture: `docs/rfc/0002-architecture.md`. Vision: `docs/rfc/0001-vision.md`.
 
 ## Layout
 
@@ -24,7 +24,7 @@ Architecture: `docs/rfc/0002-mimari.md`. Vision: `docs/rfc/0001-vizyon.md`.
 | `schemas/` | JSON Schemas shared by Rust and Python. |
 | `ml/` | Python (uv): ingestion, fine-tuning. |
 | `eval/` | Eval questions (`questions.toml`). |
-| `docs/rfc/` | RFCs (Turkish). |
+| `docs/rfc/` | RFCs. |
 | `.ai/` | Delegation tasks, run logs, delegation log. |
 
 Dependency direction (no cycles): `types` <- `tools`, `bitig`, `tamga` <- `core` <- `cli`, `telegram`, `eval`.
@@ -45,8 +45,9 @@ Dependency direction (no cycles): `types` <- `tools`, `bitig`, `tamga` <- `core`
 - Identifiers, schema keys and enum values in English. Pack directory/ids (`ekin/domates`) in Turkish.
 - No `unwrap()`/`expect()` outside tests and `main` setup. No `todo!()` in committed code.
 - Rust types and `schemas/*.json` must stay in sync; change both in the same commit.
-- Docs: RFCs and user-facing docs in Turkish; README in English with a Turkish summary.
-- Turkish text: do not use the em dash character.
+- Language: all documentation, comments, RFCs and READMEs in English. Turkish only for proper names
+  (Yersu, Yer-Sub, bitig, tamga, imece), pack directories/ids, and Turkish user input in eval prompts and tests.
+- Do not use the em dash character in docs; use commas, colons or parentheses.
 
 ## Checks (must pass before handing work back)
 
@@ -62,4 +63,4 @@ cargo test --workspace
 - Commit, push, or rewrite git history (only the orchestrator commits, after review).
 - Edit `.claude/`, `AGENTS.md`, `CLAUDE.md`, `QWEN.md`, `.env` or anything secret-like.
 - Run `rm -rf`, write to external services, or download large models without approval.
-- Add sources whose license tier forbids it (see `docs/rfc/0004-veri-ve-kaynaklar.md`).
+- Add sources whose license tier forbids it (see `docs/rfc/0004-data-and-sources.md`).

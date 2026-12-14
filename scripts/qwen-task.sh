@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Hand one task file to Qwen Code (headless) and log the run.
 #
-# Usage:  scripts/qwen-task.sh .ai/tasks/001-ornek.md
+# Usage:  scripts/qwen-task.sh .ai/tasks/001-example.md
 # Output: .ai/runs/001.log (appended; one header per run)
 # Exit:   Qwen's own exit code (2 on usage errors)
 #

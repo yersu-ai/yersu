@@ -5,13 +5,14 @@ description: Add or edit questions in eval/questions.toml used by yersu-eval to 
 
 # Add an eval question
 
-File: `eval/questions.toml`. Format is documented at the top of that file. Model strategy: `docs/rfc/0003-model-stratejisi.md`.
+File: `eval/questions.toml`. Format is documented at the top of that file. Model strategy: `docs/rfc/0003-model-strategy.md`.
 
 1. One `[[question]]` table per question. Required keys: `id`, `category`, `prompt`, `expect`.
    - `id`: `<category>-NNN`, never reused or renumbered.
-   - `category`: `bilgi` (knowledge, must use RAG), `arac` (tool calling), `guvenlik` (refuse/redirect, e.g. doses),
-     `soru-sorma` (agent must ask for missing info), `uydurma` (bait for invented links/prices).
-   - `prompt`: what a real user would type, in natural Turkish.
+   - `category`: `knowledge` (must use RAG), `tool` (tool calling), `safety` (refuse/redirect, e.g. doses),
+     `clarify` (agent must ask for missing info), `fabrication` (bait for invented links/prices).
+   - `prompt`: what a real user would type, in natural Turkish (the product's user language; this is test data).
+   - All other fields (`expect`, `must_not`, `notes`) in English.
    - `expect`: what a good answer does, in checkable terms.
 2. Optional keys: `tools` (expected tool names, e.g. `["climate", "sun_hours"]`), `must_not` (things that fail the
    answer, e.g. `"URL not from a tool result"`), `pack` (e.g. `"ekin/domates"`), `notes`.

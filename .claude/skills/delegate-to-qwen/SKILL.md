@@ -5,7 +5,7 @@ description: Hand a well-defined, bulky task (boilerplate, tests, refactors, tra
 
 # Delegate to Qwen
 
-Protocol: `docs/rfc/0005-ai-destekli-gelistirme.md`. Worker rules: `QWEN.md`.
+Protocol: `docs/rfc/0005-ai-assisted-development.md`. Worker rules: `QWEN.md`.
 
 ## 1. Decide
 Delegate only if all hold: the output is checkable, the scope is clear, and writing the task file is clearly cheaper

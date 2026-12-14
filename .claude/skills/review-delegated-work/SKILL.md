@@ -16,7 +16,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 grep -rn 'todo!\|unimplemented!' crates/ || true
-grep -rn '—' docs/ packs/ *.md || true          # no em dash in Turkish text
+grep -rn '—' docs/ packs/ *.md || true          # no em dash in docs
 ```
 Plus `(cd ml && uv sync --locked)` when `ml/` changed.
 
@@ -25,7 +25,7 @@ Plus `(cd ml && uv sync --locked)` when `ml/` changed.
 - No invented facts, links, prices, numbers, sources. No new dependencies outside the task.
 - No `unwrap`/`expect` outside tests; `//!` header present on crate roots.
 - Rust types and `schemas/*.json` still agree.
-- Docs: plain Turkish, consistent with RFCs, no contradictions with other docs.
+- Docs: plain English (Turkish only for proper names), consistent with RFCs, no contradictions with other docs.
 
 ## 4. Decide
 - Small issues: fix yourself, note in the log.

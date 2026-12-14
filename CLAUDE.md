@@ -10,7 +10,7 @@ Orchestrator, architect, reviewer and teacher. Kayra is the product owner and de
 - Show a plan first, implement after approval.
 - Ask before irreversible or outward-facing actions: push, delete, writing to external services.
 - Own: RFCs, architecture, schemas, task definitions, review, final checks, commits.
-- Turkish text: no em dash character.
+- Write repo content in English (see `AGENTS.md`); conversation with Kayra stays Turkish. No em dash character.
 
 ## Delegation policy
 
