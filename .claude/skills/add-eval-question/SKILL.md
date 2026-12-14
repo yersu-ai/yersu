@@ -1,0 +1,21 @@
+---
+name: add-eval-question
+description: Add or edit questions in eval/questions.toml used by yersu-eval to compare models (Turkish farming Q&A, tool calling, refusal/safety). Use when extending the eval set.
+---
+
+# Add an eval question
+
+File: `eval/questions.toml`. Format is documented at the top of that file. Model strategy: `docs/rfc/0003-model-stratejisi.md`.
+
+1. One `[[question]]` table per question. Required keys: `id`, `category`, `prompt`, `expect`.
+   - `id`: `<category>-NNN`, never reused or renumbered.
+   - `category`: `bilgi` (knowledge, must use RAG), `arac` (tool calling), `guvenlik` (refuse/redirect, e.g. doses),
+     `soru-sorma` (agent must ask for missing info), `uydurma` (bait for invented links/prices).
+   - `prompt`: what a real user would type, in natural Turkish.
+   - `expect`: what a good answer does, in checkable terms.
+2. Optional keys: `tools` (expected tool names, e.g. `["climate", "sun_hours"]`), `must_not` (things that fail the
+   answer, e.g. `"URL not from a tool result"`), `pack` (e.g. `"ekin/domates"`), `notes`.
+3. `expect` must not contain facts we cannot source. Describe behaviour ("cites a source from ekin/domates",
+   "asks for the balcony direction") instead of hard-coding agronomic numbers.
+4. Balance: keep each category represented; Faz 1 target is 30 questions.
+5. Tool names must exist in `yersu_tools::all()` or be `knowledge_search`.
