@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/yersu-ai/yersu/main/schemas/sources.schema.json",
+  "title": "Yersu source list",
+  "description": "Sources cited by a knowledge pack (packs/<category>/<name>/sources.yaml). Every fact in pack.yaml points to one or more source ids defined here. Licensing rules: docs/rfc/0004-veri-ve-kaynaklar.md. Rust: yersu_types::source::{SourceList, Source}.",
+  "type": "object",
+  "required": ["schema_version", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema. Bump on breaking changes.",
+      "const": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "title": "Source",
+      "description": "One citable source. For paywalled sources only the bibliographic record and our own short summary are stored, never the content.",
+      "type": "object",
+      "required": ["id", "title", "license_tier", "accessed"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Unique within the pack. Lowercase, digits and hyphens. Facts reference this id.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "title": {
+          "description": "Title of the document or page.",
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "description": "Where the source can be found. Optional (e.g. printed books).",
+          "type": "string",
+          "format": "uri"
+        },
+        "license_tier": {
+          "$ref": "#/$defs/license_tier"
+        },
+        "license": {
+          "description": "License name, SPDX identifier when one exists (e.g. CC-BY-4.0). Required for tier 'open'.",
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "description": "Organisation or site that published the source.",
+          "type": "string"
+        },
+        "authors": {
+          "description": "Authors, if known.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "year": {
+          "description": "Publication year, if known.",
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 9999
+        },
+        "accessed": {
+          "description": "Date the contributor last checked the source, YYYY-MM-DD. Quote it in YAML.",
+          "type": "string",
+          "format": "date"
+        },
+        "notes": {
+          "description": "Free notes: which section was used, caveats, our own short summary for paywalled sources.",
+          "type": "string"
+        }
+      },
+      "if": {
+        "properties": { "license_tier": { "const": "open" } }
+      },
+      "then": {
+        "required": ["license"]
+      }
+    },
+    "license_tier": {
+      "title": "License tier",
+      "description": "open: openly licensed, may be summarised with attribution. free_copyrighted: free to read but copyrighted; only short facts in our own words, with citation. paywalled: bibliographic record and own short summary only; no content in packs or RAG.",
+      "type": "string",
+      "enum": ["open", "free_copyrighted", "paywalled"]
+    }
+  }
+}

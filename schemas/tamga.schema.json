@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/yersu-ai/yersu/main/schemas/tamga.schema.json",
+  "title": "Yersu grow-log entry (tamga)",
+  "description": "One entry in a user's grow log: something that happened to a plant or animal at a point in time. Stored locally on the user's device, never in packs. Rust: yersu_tamga::{Entry, Event}.",
+  "type": "object",
+  "required": ["schema_version", "id", "subject", "recorded_at", "event"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema. Bump on breaking changes.",
+      "const": 1
+    },
+    "id": {
+      "description": "Unique entry id (a UUID is recommended).",
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "description": "What the entry is about, chosen by the user, e.g. 'balkon-domates-1'.",
+      "type": "string",
+      "minLength": 1
+    },
+    "pack": {
+      "description": "Optional knowledge pack reference as '<category>/<id>', e.g. 'ekin/domates'.",
+      "type": "string",
+      "pattern": "^(ekin|hayvan)/[a-z0-9][a-z0-9-]*$"
+    },
+    "recorded_at": {
+      "description": "When the event happened, RFC 3339 date-time with offset.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "event": {
+      "$ref": "#/$defs/event"
+    },
+    "note": {
+      "description": "Free text from the user.",
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "event": {
+      "title": "Event",
+      "description": "What happened. The 'type' field selects the variant.",
+      "oneOf": [
+        {
+          "title": "Sowing (ekim)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "sowing" },
+            "variety": { "description": "Variety name, if known.", "type": "string" },
+            "quantity": { "description": "Number of seeds or seedlings.", "type": "integer", "minimum": 1 }
+          }
+        },
+        {
+          "title": "Transplanting (şaşırtma)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "transplanting" },
+            "container": { "description": "Where it was moved, e.g. '20 L saksı'.", "type": "string" }
+          }
+        },
+        {
+          "title": "Watering (sulama)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "watering" },
+            "amount_ml": { "description": "Water amount in millilitres, if measured.", "type": "number", "minimum": 0 }
+          }
+        },
+        {
+          "title": "Fertilizing (gübreleme)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "fertilizing" },
+            "product": { "description": "Product used, as written by the user.", "type": "string" }
+          }
+        },
+        {
+          "title": "Pruning (budama)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "pruning" },
+            "part": { "description": "What was pruned, e.g. 'koltuk dalı'.", "type": "string" }
+          }
+        },
+        {
+          "title": "Observation (gözlem)",
+          "type": "object",
+          "required": ["type", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "observation" },
+            "text": { "description": "What the user saw.", "type": "string", "minLength": 1 },
+            "tags": {
+              "description": "Short tags, e.g. 'yaprak-sararmasi'.",
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "photo": { "description": "Local path of a photo, relative to the user's data directory.", "type": "string" }
+          }
+        },
+        {
+          "title": "Harvest (hasat)",
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "harvest" },
+            "quantity": { "description": "Number of fruits/items.", "type": "integer", "minimum": 0 },
+            "weight_g": { "description": "Total weight in grams, if measured.", "type": "number", "minimum": 0 }
+          }
+        }
+      ]
+    }
+  }
+}

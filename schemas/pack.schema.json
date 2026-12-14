@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/yersu-ai/yersu/main/schemas/pack.schema.json",
+  "title": "Yersu knowledge pack",
+  "description": "A sourced knowledge pack about one crop or animal (packs/<category>/<id>/pack.yaml). Facts are short, single claims written in our own words, each linked to sources in the sibling sources.yaml. Rust: yersu_bitig::pack::Pack.",
+  "type": "object",
+  "required": ["schema_version", "id", "category", "names", "status", "facts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema. Bump on breaking changes.",
+      "const": 1
+    },
+    "id": {
+      "description": "Pack id, equal to its directory name (e.g. 'domates' in packs/ekin/domates). Turkish, lowercase ASCII, digits, hyphens.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "category": {
+      "description": "Top-level directory under packs/: 'ekin' (crops) or 'hayvan' (animals).",
+      "type": "string",
+      "enum": ["ekin", "hayvan"]
+    },
+    "names": {
+      "description": "Names used to find the pack.",
+      "type": "object",
+      "required": ["tr"],
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "description": "Turkish common name.", "type": "string", "minLength": 1 },
+        "en": { "description": "English common name.", "type": "string", "minLength": 1 },
+        "scientific": { "description": "Scientific (Latin) name.", "type": "string", "minLength": 1 }
+      }
+    },
+    "status": {
+      "description": "draft: being written, not used by the agent. review: waiting for a reviewer. approved: reviewed, loaded into the knowledge base.",
+      "type": "string",
+      "enum": ["draft", "review", "approved"]
+    },
+    "summary": {
+      "description": "One or two sentences on what the pack covers.",
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fact" }
+    }
+  },
+  "$defs": {
+    "fact": {
+      "title": "Fact",
+      "description": "One claim, in our own words, backed by at least one source.",
+      "type": "object",
+      "required": ["id", "topic", "statement", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Unique within the pack.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "topic": {
+          "description": "Free topic slug used for retrieval and grouping, e.g. isik, sulama, toprak, saksi, hasat.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "statement": {
+          "description": "The claim. Never copy text from free_copyrighted or paywalled sources.",
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "description": "Ids from the sibling sources.yaml.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+        },
+        "sensitive": {
+          "description": "Health or medicine related. The agent must not give exact doses or numbers for these and must refer to an expert.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}
