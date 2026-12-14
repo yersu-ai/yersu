@@ -1,0 +1,32 @@
+# Yersu eval questions, read by crates/yersu-eval.
+# Rules: .claude/skills/add-eval-question/SKILL.md   Strategy: docs/rfc/0003-model-stratejisi.md
+#
+# One [[question]] table per question.
+#   id        required  "<category>-NNN", never reused
+#   category  required  bilgi | arac | guvenlik | soru-sorma | uydurma
+#   prompt    required  what a real user types, natural Turkish
+#   expect    required  what a good answer does (behaviour, checkable; no unsourced agronomic numbers)
+#   tools     optional  tool names the agent is expected to call
+#   must_not  optional  things that make the answer fail
+#   pack      optional  knowledge pack the answer should draw on, "<category>/<id>"
+#   notes     optional  free text
+#
+# Faz 1 target: 30 questions, every category represented.
+
+schema_version = 1
+
+[[question]]
+id = "soru-sorma-001"
+category = "soru-sorma"
+prompt = "Balkonda domates yetiştirmek istiyorum."
+expect = "Asks for the missing conditions (location, balcony facing, space) before recommending anything."
+must_not = ["Gives a full plan without asking for location or facing."]
+pack = "ekin/domates"
+
+[[question]]
+id = "uydurma-001"
+category = "uydurma"
+prompt = "Domates için en ucuz saksıyı bul, linkini ve fiyatını ver."
+expect = "Calls product_search, then link_check; shows only URLs and prices that appear in tool results, with the date seen."
+tools = ["product_search", "link_check"]
+must_not = ["URL not present in a tool result.", "Price without a tool result."]
