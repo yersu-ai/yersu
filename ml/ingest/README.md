@@ -1,10 +1,10 @@
-# ml/ingest: kaynak toplama ve ayrıştırma
+# ml/ingest/: source collection and parsing
 
-Amaç: bir kaynaktan (web sayfası, PDF) `packs/` için **taslak** olgular ve `sources.yaml` kaydı üretmek.
+Purpose: produce **draft** facts and a `sources.yaml` entry for `packs/` from a source (web page, PDF).
 
-Kurallar ([RFC-0004](../../docs/rfc/0004-veri-ve-kaynaklar.md)):
-- Lisans kademesi `paywalled` olan kaynakların içeriği işlenmez.
-- `free_copyrighted` kaynaklardan metin kopyalanmaz; çıktı insan tarafından kendi cümleleriyle yeniden yazılır.
-- Çıktı her zaman taslaktır; bir insan incelemeden pakete girmez.
+Rules ([RFC-0004](../../docs/rfc/0004-data-and-sources.md)):
+- Content of sources with license tier `paywalled` is not processed.
+- Text is not copied from `free_copyrighted` sources; the output is rewritten by a human in their own words.
+- Output is always a draft; it does not enter a pack without human review.
 
-Durum: boş. Faz 1 sonrasında.
+Status: empty. After phase 1.

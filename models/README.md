@@ -1,17 +1,17 @@
-# models/: model tarifleri ve kartları
+# models/: model recipes and cards
 
-Ollama Modelfile'ları ve model kartları burada olacak. Model ağırlıkları (`.gguf`, `.safetensors`) repoya
-**girmez**; Hugging Face'te `yersu/` altında yayınlanır.
+Ollama Modelfiles and model cards will live here. Model weights (`.gguf`, `.safetensors`) do **not** go into the
+repo; they are published on Hugging Face under `yersu/`.
 
-Planlanan yapı ([RFC-0003](../docs/rfc/0003-model-stratejisi.md)):
+Planned structure ([RFC-0003](../docs/rfc/0003-model-strategy.md)):
 
 ```
 models/
 └── yersu-balkon-12b/
-    ├── Modelfile      taban model + LoRA adaptörü + sistem promptu (Ollama tarifi)
-    └── README.md      model kartı: taban model ve lisansı, eğitim verisi, eval sonuçları, sınırlar
+    ├── Modelfile      base model + LoRA adapter + system prompt (Ollama recipe)
+    └── README.md      model card: base model and its license, training data, eval results, limitations
 ```
 
-İsimlendirme: `yersu-<alan>-<boyut>`. Taban model seçimi yersu-eval sonuçlarıyla yapılacak; şimdilik boş.
+Naming: `yersu-<domain>-<size>`. Base model selection will be made with yersu-eval results; empty for now.
 
-Kim katkı verir: model eğitimi yapanlar. Her model kartı eval sonuçlarını ve bellek kullanımını içermelidir.
+Who contributes: people who train models. Every model card must include eval results and memory usage.

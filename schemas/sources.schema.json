@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/yersu-ai/yersu/main/schemas/sources.schema.json",
   "title": "Yersu source list",
-  "description": "Sources cited by a knowledge pack (packs/<category>/<name>/sources.yaml). Every fact in pack.yaml points to one or more source ids defined here. Licensing rules: docs/rfc/0004-veri-ve-kaynaklar.md. Rust: yersu_types::source::{SourceList, Source}.",
+  "description": "Sources cited by a knowledge pack (packs/<category>/<name>/sources.yaml). Every fact in pack.yaml points to one or more source ids defined here. Licensing rules: docs/rfc/0004-data-and-sources.md. Rust: yersu_types::source::{SourceList, Source}.",
   "type": "object",
   "required": ["schema_version", "sources"],
   "additionalProperties": false,

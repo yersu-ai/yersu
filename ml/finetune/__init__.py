@@ -1,4 +1,4 @@
-"""LoRA fine-tuning for the yersu-<alan>-<boyut> model family.
+"""LoRA fine-tuning for the yersu-<domain>-<size> model family.
 
-Last step on the roadmap: only if yersu-eval shows RAG + tools are not enough (docs/rfc/0003-model-stratejisi.md).
+Last step on the roadmap: only if yersu-eval shows RAG + tools are not enough (docs/rfc/0003-model-strategy.md).
 """

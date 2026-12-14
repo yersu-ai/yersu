@@ -49,25 +49,8 @@ Requirements: stable Rust (1.85+), [uv](https://docs.astral.sh/uv/), Ollama. Tar
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). You do not need to write code: a well-sourced knowledge pack is the most
-valuable contribution. Design decisions go through [RFCs](docs/rfc/0000-rfc-sureci.md).
+valuable contribution. Design decisions go through [RFCs](docs/rfc/0000-rfc-process.md).
 
 ## License
 
 [Apache-2.0](LICENSE).
-
----
-
-## Türkçe özet
-
-**Yersu**, tamamen senin cihazında, açık kaynak modellerle (Ollama) çalışan ve kaynak gösteren bir tarım asistanıdır.
-Bilgisini modelin hafızasından değil, toplulukla birlikte yazılan kaynaklı bilgi paketlerinden alır. Link, fiyat ve
-rakam uydurmaz; sağlık konularında kesin doz vermez, uzmana yönlendirir. Verin sende kalır.
-
-Adı, Orhun yazıtlarındaki "Yer-Sub" (kutsal toprak ve su) kavramından gelir.
-
-İlk hedef balkonda domates. Ardından yetiştirme günlüğü ve sensörler, keçi başta olmak üzere küçükbaş hayvancılık,
-kamera ile görüntü işleme, sağlık triyajı ve veteriner bulma geliyor.
-
-Proje şu an **Faz 0.5 (iskelet)** aşamasında. Katkı vermek için kod bilmen gerekmez: kaynaklı bir bilgi paketi
-(`packs/`) en değerli katkıdır. Ayrıntılar: [CONTRIBUTING.md](CONTRIBUTING.md), tasarım belgeleri:
-[docs/rfc/](docs/README.md).

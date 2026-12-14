@@ -1,61 +1,63 @@
-# packs/: bilgi paketleri
+# packs/: knowledge packs
 
-Yersu'nun tarım bilgisi buradan gelir. Bir **bilgi paketi**, tek bir bitki veya hayvan hakkında kısa, kaynaklı
-olgulardan oluşan bir klasördür. Ajan bu olguları RAG ile bulur ve cevabında kaynaklarını gösterir.
-Projeye en kolay ve en değerli katkı yolu budur: kod bilmen gerekmez, metin editörü yeter.
+Yersu's farming knowledge comes from here. A **knowledge pack** is a folder of short, sourced facts about a single
+plant or animal. The agent finds these facts via RAG and shows their sources in its answer.
+This is the easiest and most valuable way to contribute to the project: you do not need to know code, a text editor
+is enough.
 
-## Yapı
+## Structure
 
 ```
 packs/
-└── <kategori>/            ekin (bitkiler) veya hayvan
-    └── <id>/              Türkçe, küçük harf, ASCII, tireli: domates, keci, cilek
-        ├── pack.yaml      olgular       (şema: schemas/pack.schema.json)
-        └── sources.yaml   kaynaklar     (şema: schemas/sources.schema.json)
+└── <category>/            ekin (crops) or hayvan (animals)
+    └── <id>/              Turkish, lowercase, ASCII, hyphenated: domates (tomato), keci (goat), cilek
+        ├── pack.yaml      facts      (schema: schemas/pack.schema.json)
+        └── sources.yaml   sources    (schema: schemas/sources.schema.json)
 ```
 
-Örnek iskelet: [`ekin/domates/`](ekin/domates/).
+Example skeleton: [`ekin/domates/`](ekin/domates/).
 
-## Olgu nasıl yazılır
+## How to write a fact
 
 ```yaml
 facts:
-  - id: saksi-hacmi           # paket içinde benzersiz
-    topic: saksi              # kısa konu etiketi: isik, sulama, toprak, saksi, hasat...
-    statement: "..."          # TEK bir iddia, kendi cümlelerinle
-    sources: [kaynak-id]      # sources.yaml'daki en az bir kaynak
-    sensitive: false          # sağlık/ilaç konusuysa true
+  - id: saksi-hacmi           # unique within the pack
+    topic: saksi              # short topic slug: isik (light), sulama (watering), toprak (soil), saksi (pot), hasat (harvest)...
+    statement: "..."          # ONE claim, in your own words
+    sources: [source-id]      # at least one source from sources.yaml
+    sensitive: false          # true for health/medicine topics
 ```
 
-- Bir olgu, bir iddia. Uzun paragraflar yerine kısa, ayrı olgular yaz; RAG bunları daha iyi bulur.
-- Rakam veriyorsan kaynakta aynen geçtiğinden emin ol. Tahmin yürütme.
-- Sağlık ve ilaç konularında `sensitive: true` işaretle. Ajan bu olgularda kesin doz vermez, uzmana yönlendirir.
-- Emin olmadığın şeyi yazma. Bir boşluk bırakmak, kendinden emin bir yanlıştan iyidir.
+- One fact, one claim. Write short, separate facts instead of long paragraphs; RAG finds them better.
+- If you give a number, make sure it appears exactly like that in the source. Do not guess.
+- Mark health and medicine topics with `sensitive: true`. For these facts the agent gives no exact doses and refers
+  to an expert.
+- Do not write what you are not sure about. Leaving a gap is better than a confident error.
 
-## Kaynak kuralları
+## Source rules
 
-Her kaynağın bir **lisans kademesi** vardır ([RFC-0004](../docs/rfc/0004-veri-ve-kaynaklar.md)):
+Every source has a **license tier** ([RFC-0004](../docs/rfc/0004-data-and-sources.md)):
 
-| Kademe | Örnek | Ne yapabilirsin |
+| Tier | Example | What you may do |
 |---|---|---|
-| `open` | CC-BY, CC0, kamu malı | Özetle, atıf yap. `license` alanı zorunlu. |
-| `free_copyrighted` | Kurum broşürü, blog | Sadece kendi cümlelerinle kısa olgular. Metin kopyalama. |
-| `paywalled` | Ücretli dergi, kitap | Sadece künye ve `notes` içinde tek cümlelik kendi özetin. |
+| `open` | CC-BY, CC0, public domain | Summarize, cite. The `license` field is required. |
+| `free_copyrighted` | Institutional brochure, blog | Short facts in your own words only. Do not copy text. |
+| `paywalled` | Paid journal, book | Bibliographic details and a one-sentence summary of your own in `notes` only. |
 
-- `url` gerçekten açıp kontrol ettiğin bir adres olmalı. Yapay zekanın önerdiği linki açmadan ekleme.
-- `accessed` tarihini tırnak içinde yaz: `"2026-12-14"`.
-- Kişisel veri (konum, isim, fotoğraf) pakete girmez.
+- `url` must be an address you actually opened and checked. Do not add a link suggested by AI without opening it.
+- Write the `accessed` date in quotes: `"2026-12-14"`.
+- Personal data (location, name, photo) does not go into a pack.
 
-## Durumlar
+## Statuses
 
-`draft` (yazılıyor) → `review` (inceleme bekliyor) → `approved` (ajan kullanır). Yeni paketler `draft` başlar;
-durumu yalnızca inceleyici ilerletir.
+`draft` (being written) → `review` (awaiting review) → `approved` (the agent uses it). New packs start as `draft`;
+only the reviewer advances the status.
 
-## Doğrulama
+## Validation
 
 ```sh
 uvx --from check-jsonschema check-jsonschema --schemafile schemas/pack.schema.json packs/ekin/domates/pack.yaml
 uvx --from check-jsonschema check-jsonschema --schemafile schemas/sources.schema.json packs/ekin/domates/sources.yaml
 ```
 
-Ayrıntılı katkı süreci: [CONTRIBUTING.md](../CONTRIBUTING.md).
+Detailed contribution process: [CONTRIBUTING.md](../CONTRIBUTING.md).

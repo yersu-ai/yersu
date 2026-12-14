@@ -1,21 +1,21 @@
-# ml/: veri ve model boru hattı (Python)
+# ml/: data and model pipeline (Python)
 
-Rust çekirdeğinin dışında kalan, çevrimdışı çalışan Python işleri. [uv](https://docs.astral.sh/uv/) ile yönetilir.
+Offline Python work that lives outside the Rust core. Managed with [uv](https://docs.astral.sh/uv/).
 
-| Modül | Ne için | Durum |
+| Module | Purpose | Status |
 |---|---|---|
-| `ingest/` | Kaynakları toplar ve ayrıştırır, insan incelemesi için taslak olgu üretir. Paketlere doğrudan yazmaz. | Boş |
-| `finetune/` | `yersu-<alan>-<boyut>` ailesi için LoRA eğitimi. Yol haritasının son adımı. | Boş |
+| `ingest/` | Collects and parses sources, produces draft facts for human review. Does not write to packs directly. | Empty |
+| `finetune/` | LoRA training for the `yersu-<domain>-<size>` family. The last step of the roadmap. | Empty |
 
 ```sh
 cd ml
-uv sync                      # .venv'i kurar (Python 3.12, .python-version ile sabit)
-uv run python -m ingest      # modül eklendikten sonra
+uv sync                      # sets up .venv (Python 3.12, pinned via .python-version)
+uv run python -m ingest      # after the module is added
 ```
 
-- Python 3.12'ye sabitlendi, çünkü ML kütüphanelerinin (MLX, PyTorch) en geniş desteklediği sürüm bu.
-- Ağır bağımlılık (torch, mlx, transformers) eklemeden önce bellek etkisini düşün ([RFC-0002](../docs/rfc/0002-mimari.md)).
-  Eğitim ve ayrıştırma, ajanla aynı anda çalışmak zorunda değil.
-- `uv.lock` commit edilir; CI `uv sync --locked` çalıştırır.
+- Pinned to Python 3.12 because it is the version with the widest support among ML libraries (MLX, PyTorch).
+- Before adding a heavy dependency (torch, mlx, transformers), consider the memory impact ([RFC-0002](../docs/rfc/0002-architecture.md)).
+  Training and parsing do not have to run at the same time as the agent.
+- `uv.lock` is committed; CI runs `uv sync --locked`.
 
-Kim katkı verir: veri ve ML ile ilgilenenler. Her modülün kendi README'si var.
+Who contributes: people interested in data and ML. Each module has its own README.

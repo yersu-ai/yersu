@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Licensing tier of a source; rules in `docs/rfc/0004-veri-ve-kaynaklar.md`.
+/// Licensing tier of a source; rules in `docs/rfc/0004-data-and-sources.md`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum LicenseTier {

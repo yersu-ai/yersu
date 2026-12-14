@@ -1,12 +1,12 @@
-# eval/: değerlendirme soruları
+# eval/: eval questions
 
-`questions.toml`, aday modelleri karşılaştırmak için kullanılan Türkçe soru setidir. `crates/yersu-eval` bu dosyayı
-okur, her soruyu Ollama'daki modellere yersu-core üzerinden sorar ve sonuçları `results/` altına yazar
-(`results/` git'e girmez).
+`questions.toml` is the Turkish question set used to compare candidate models. `crates/yersu-eval` reads this file,
+asks each question to the models in Ollama through yersu-core, and writes the results under `results/`
+(`results/` is not committed to git).
 
-Ölçülenler ([RFC-0003](../docs/rfc/0003-model-stratejisi.md)): cevap kalitesi, tool calling doğruluğu, kaynak
-gösterme, uydurma oranı, gecikme, bellek.
+What is measured ([RFC-0003](../docs/rfc/0003-model-strategy.md)): answer quality, tool calling accuracy, source
+citation, hallucination rate, latency, memory.
 
-Kim katkı verir: herkes. Gerçek kullanıcıların soracağı sorular en değerlisi. Kurallar `questions.toml`'un başında ve
-`.claude/skills/add-eval-question/SKILL.md` içinde. Kısaca: davranışı tarif et ("kaynak gösterir", "cephe sorar"),
-kaynağı olmayan tarım rakamı yazma.
+Who contributes: everyone. Questions real users would ask are the most valuable. The rules are at the top of
+`questions.toml` and in `.claude/skills/add-eval-question/SKILL.md`. In short: describe the behaviour ("cites
+sources", "asks about orientation"); do not write farming numbers without a source.

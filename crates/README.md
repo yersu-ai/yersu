@@ -1,20 +1,20 @@
 # crates/: Rust workspace
 
-Yersu'nun çekirdeği. Ayrıntılı mimari: [RFC-0002](../docs/rfc/0002-mimari.md). Kurallar: `.claude/skills/rust-conventions/SKILL.md`.
+The core of Yersu. Detailed architecture: [RFC-0002](../docs/rfc/0002-architecture.md). Rules: `.claude/skills/rust-conventions/SKILL.md`.
 
-| Crate | Tür | Tek cümle |
+| Crate | Kind | One-liner |
 |---|---|---|
-| `yersu-types` | lib | Herkesin paylaştığı sözlük: `Tool` trait'i, kaynak (`Source`) ve hata tipleri. |
-| `yersu-tools` | lib | Ajanın araçları: iklim, güneş saati, ürün arama, link doğrulama. |
-| `yersu-bitig` | lib | Bilgi tabanı: paketleri yükler, arar, `knowledge_search` aracını sunar. |
-| `yersu-tamga` | lib | Yetiştirme günlüğü: olay tipleri ve kayıtlar. |
-| `yersu-core` | lib | Ajan döngüsü: araç kaydı, konuşma durumu, model istemcisi, URL koruması. |
-| `yersu-cli` | bin `yersu` | Geliştirici için terminal arayüzü (`yersu chat`). |
-| `yersu-telegram` | bin | Telegram arayüzü. |
-| `yersu-eval` | bin | Modelleri `eval/questions.toml` ile karşılaştırır. |
+| `yersu-types` | lib | The dictionary everyone shares: the `Tool` trait, source (`Source`) and error types. |
+| `yersu-tools` | lib | The agent's tools: climate, sun hours, product search, link checking. |
+| `yersu-bitig` | lib | Knowledge base (bitig, Old Turkic for "inscription, book"): loads packs, searches them, provides the `knowledge_search` tool. |
+| `yersu-tamga` | lib | Grow log (tamga, "stamp, mark"): event types and entries. |
+| `yersu-core` | lib | Agent loop: tool registry, conversation state, model client, URL guard. |
+| `yersu-cli` | bin `yersu` | Terminal interface for developers (`yersu chat`). |
+| `yersu-telegram` | bin | Telegram interface. |
+| `yersu-eval` | bin | Compares models using `eval/questions.toml`. |
 
-Bağımlılık yönü tek taraflıdır: `types` ← `tools`, `bitig`, `tamga` ← `core` ← `cli`, `telegram`, `eval`.
-`tools`, `bitig`, `tamga` asla `core`'a bağımlı olmaz.
+The dependency direction is one-way: `types` ← `tools`, `bitig`, `tamga` ← `core` ← `cli`, `telegram`, `eval`.
+`tools`, `bitig`, `tamga` must never depend on `core`.
 
 ```sh
 cargo fmt --all --check
@@ -22,4 +22,4 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
 
-Kim katkı verir: Rust geliştiricileri. Yeni crate veya ağır bağımlılık için önce RFC.
+Who contributes: Rust developers. For a new crate or a heavy dependency, an RFC first.

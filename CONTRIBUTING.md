@@ -1,59 +1,60 @@
-# Contributing to Yersu / Yersu'ya katkı
+# Contributing to Yersu
 
-Yersu imece ruhuyla büyüyen bir proje. Kod yazmasan da katkı verebilirsin; aslında en değerli katkılar bilgi
-paketleri. Bu rehber Türkçedir; İngilizce sorular da memnuniyetle karşılanır (issues are welcome in English too).
+Yersu is a project that grows in the spirit of imece (the Anatolian tradition of neighbours working together on one
+task). You can contribute without writing code; in fact the most valuable contributions are knowledge packs.
 
-## Katkı türleri
+## Types of contribution
 
-| Ne | Nerede | Kod gerekir mi |
+| What | Where | Code required |
 |---|---|---|
-| Bilgi paketi (bitki/hayvan bilgisi, kaynaklı) | `packs/` | Hayır |
-| Değerlendirme sorusu | `eval/questions.toml` | Hayır |
-| Hata bildirimi, öneri | GitHub issues | Hayır |
-| Tasarım önerisi | `docs/rfc/` | Hayır |
-| Rust kodu | `crates/` | Evet |
-| Python (veri/ML) | `ml/` | Evet |
+| Knowledge pack (plant/animal knowledge, sourced) | `packs/` | No |
+| Eval question | `eval/questions.toml` | No |
+| Bug report, suggestion | GitHub issues | No |
+| Design proposal | `docs/rfc/` | No |
+| Rust code | `crates/` | Yes |
+| Python (data/ML) | `ml/` | Yes |
 
-## 1. Bilgi paketi katkısı
+## 1. Contributing a knowledge pack
 
-Rehber: [packs/README.md](packs/README.md). Özet:
+Guide: [packs/README.md](packs/README.md). Summary:
 
-1. `packs/<ekin|hayvan>/<id>/` altında `pack.yaml` ve `sources.yaml` oluştur veya mevcut pakete ekle.
-2. Önce kaynakları yaz, sonra olguları. Her olgu tek bir iddia, kendi cümlelerinle ve en az bir kaynakla.
-3. Kaynağın lisans kademesini dürüstçe seç (`open`, `free_copyrighted`, `paywalled`); kurallar
-   [RFC-0004](docs/rfc/0004-veri-ve-kaynaklar.md). Telifli metni kopyalama.
-4. Linkleri kendin açıp kontrol et. Yapay zekanın önerdiği bir kaynağı doğrulamadan ekleme.
-5. Sağlık ve ilaç konularını `sensitive: true` ile işaretle, kesin doz yazma.
-6. Şemaya karşı doğrula (komut packs/README.md içinde) ve pull request aç. Paket `draft` durumunda başlar.
+1. Create `pack.yaml` and `sources.yaml` under `packs/<ekin|hayvan>/<id>/`, or add to an existing pack.
+2. Write the sources first, then the facts. Each fact is a single claim, in your own words, with at least one source.
+3. Choose the source's license tier honestly (`open`, `free_copyrighted`, `paywalled`); the rules are in
+   [RFC-0004](docs/rfc/0004-data-and-sources.md). Do not copy copyrighted text.
+4. Open and check the links yourself. Do not add a source suggested by AI without verifying it.
+5. Mark health and medicine topics with `sensitive: true`; do not write exact doses.
+6. Validate against the schema (command in packs/README.md) and open a pull request. The pack starts in `draft` status.
 
-**Paket incelemesinde bakılanlar:** her olgunun kaynağı var mı, kaynak gerçekten bunu söylüyor mu, lisans kademesi
-doğru mu, metin kopyalanmış mı, kişisel veri var mı.
+**What pack review checks:** whether every fact has a source, whether the source really says it, whether the license
+tier is correct, whether text was copied, whether there is personal data.
 
-## 2. Kod katkısı
+## 2. Contributing code
 
-1. Büyük bir değişiklikse önce issue aç. Yeni crate, ağır bağımlılık veya şema değişikliği RFC gerektirir.
-2. Kurallar: [AGENTS.md](AGENTS.md) (kod stili, bağımlılık yönü, yasaklar).
-3. Göndermeden önce:
+1. If it is a large change, open an issue first. A new crate, a heavy dependency or a schema change requires an RFC.
+2. Rules: [AGENTS.md](AGENTS.md) (code style, dependency direction, prohibitions).
+3. Before submitting:
    ```sh
    cargo fmt --all --check
    cargo clippy --workspace --all-targets -- -D warnings
    cargo test --workspace
-   (cd ml && uv sync --locked)      # ml/ değiştiyse
+   (cd ml && uv sync --locked)      # if ml/ changed
    ```
-4. Commit mesajları [Conventional Commits](https://www.conventionalcommits.org/) biçiminde:
+4. Commit messages in [Conventional Commits](https://www.conventionalcommits.org/) format:
    `feat(tools): ...`, `fix(core): ...`, `docs(rfc): ...`, `chore: ...`, `ci: ...`.
-5. Şema değiştiyse Rust tipini aynı commit'te güncelle.
+5. If a schema changed, update the Rust type in the same commit.
 
-## 3. RFC süreci
+## 3. RFC process
 
-Önemli kararlar RFC ile alınır: [RFC-0000](docs/rfc/0000-rfc-sureci.md). Kısaca: `docs/rfc/NNNN-kisa-ad.md`
-dosyasını şablona göre `Taslak` durumunda yaz, pull request aç, tartışma PR'da olur, kararı proje sahibi verir.
+Important decisions are made via RFCs: [RFC-0000](docs/rfc/0000-rfc-process.md). In short: write the
+`docs/rfc/NNNN-short-name.md` file from the template in `Draft` status, open a pull request, discussion happens in the
+PR, the project owner makes the decision.
 
-## Yapay zeka araçlarıyla katkı
+## Contributing with AI tools
 
-Yapay zeka kullanabilirsin. Şartlar ([RFC-0005](docs/rfc/0005-ai-destekli-gelistirme.md)): çıktıyı okumuş ve
-anlamış ol, testler geçsin, paketlerdeki her kaynak ve link senin tarafından doğrulanmış olsun.
+You may use AI. Conditions ([RFC-0005](docs/rfc/0005-ai-assisted-development.md)): you must have read and understood
+the output, tests must pass, every source and link in packs must have been verified by you.
 
-## Lisans
+## License
 
-Katkıların [Apache-2.0](LICENSE) lisansı altında yayınlanır. Pull request açarak buna onay vermiş olursun.
+Contributions are published under the [Apache-2.0](LICENSE) license. By opening a pull request you agree to this.

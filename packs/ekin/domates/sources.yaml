@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=../../../schemas/sources.schema.json
 #
-# Domates paketinin kaynakları: İSKELET.
-# TODO: gerçek kaynaklar eklenecek. Lisans kademeleri: docs/rfc/0004-veri-ve-kaynaklar.md
+# Sources for the tomato (domates) pack: SKELETON.
+# TODO: add real sources. License tiers: docs/rfc/0004-data-and-sources.md
 schema_version: 1
 sources:
-  # Örnek biçim. Gerçek bir kaynak eklendiğinde bu kayıt silinir.
-  # Gerçek kayıtlarda url, gerçekten açılıp kontrol edilmiş bir adres olmalıdır.
-  - id: ornek-kaynak
-    title: "TODO: kaynak başlığı"
+  # Example format. Delete this entry once a real source is added.
+  # In real entries, url must be an address someone actually opened and checked.
+  - id: example-source
+    title: "TODO: source title"
     license_tier: free_copyrighted
-    publisher: "TODO: yayıncı"
+    publisher: "TODO: publisher"
     accessed: "2026-12-14"
-    notes: "TODO: hangi bölüm kullanıldı, varsa kısıtlar."
+    notes: "TODO: which section was used, any restrictions."

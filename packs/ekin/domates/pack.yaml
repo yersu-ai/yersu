@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/pack.schema.json
 #
-# Domates bilgi paketi: İSKELET.
-# Bu dosyadaki hiçbir şey henüz gerçek tarım bilgisi değildir.
-# TODO: kaynaklı doldurulacak. Kurallar: packs/README.md
+# Tomato (domates) knowledge pack: SKELETON.
+# Nothing in this file is real farming knowledge yet.
+# TODO: fill with sourced facts. Rules: packs/README.md
 schema_version: 1
 id: domates
 category: ekin
@@ -10,10 +10,10 @@ names:
   tr: Domates
   en: Tomato
 status: draft
-summary: "TODO: kaynaklı doldurulacak. Balkonda saksıda domates yetiştirme."
+summary: "TODO: fill with sourced facts. Growing tomatoes in pots on a balcony."
 facts:
-  # Örnek biçim. Gerçek bir olgu eklendiğinde bu kayıt silinir.
-  - id: ornek-olgu
-    topic: ornek
-    statement: "TODO: kaynaklı doldurulacak (tek bir iddia, kendi cümlelerimizle)."
-    sources: [ornek-kaynak]
+  # Example format. Delete this entry once a real fact is added.
+  - id: example-fact
+    topic: example
+    statement: "TODO: fill with a sourced fact (one claim, in our own words)."
+    sources: [example-source]

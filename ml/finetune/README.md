@@ -1,8 +1,8 @@
-# ml/finetune: LoRA eğitimi
+# ml/finetune/: LoRA training
 
-Amaç: seçilen taban model üzerine alan başına LoRA adaptörü eğitmek (`yersu-balkon-12b` gibi).
+Purpose: train a per-domain LoRA adapter on top of the chosen base model (like `yersu-balkon-12b`).
 
-Ne zaman: yalnızca yersu-eval, RAG + araçların yetmediğini gösterirse ve yalnızca üslup, araç çağırma formatı veya
-Türkçe tarım terminolojisi için ([RFC-0003](../../docs/rfc/0003-model-stratejisi.md)). Bilgi eklemek için değil.
+When: only if yersu-eval shows that RAG + tools are not enough, and only for tone, tool calling format or Turkish
+farming terminology ([RFC-0003](../../docs/rfc/0003-model-strategy.md)). Not for adding knowledge.
 
-Araç (MLX veya başka) RFC-0003'te açık soru. Durum: boş.
+The tool (MLX or something else) is an open question in RFC-0003. Status: empty.
