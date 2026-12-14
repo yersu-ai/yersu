@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/sources.schema.json
+#
+# Domates paketinin kaynakları: İSKELET.
+# TODO: gerçek kaynaklar eklenecek. Lisans kademeleri: docs/rfc/0004-veri-ve-kaynaklar.md
+schema_version: 1
+sources:
+  # Örnek biçim. Gerçek bir kaynak eklendiğinde bu kayıt silinir.
+  # Gerçek kayıtlarda url, gerçekten açılıp kontrol edilmiş bir adres olmalıdır.
+  - id: ornek-kaynak
+    title: "TODO: kaynak başlığı"
+    license_tier: free_copyrighted
+    publisher: "TODO: yayıncı"
+    accessed: "2026-12-14"
+    notes: "TODO: hangi bölüm kullanıldı, varsa kısıtlar."

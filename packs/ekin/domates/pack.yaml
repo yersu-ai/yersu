@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schemas/pack.schema.json
+#
+# Domates bilgi paketi: İSKELET.
+# Bu dosyadaki hiçbir şey henüz gerçek tarım bilgisi değildir.
+# TODO: kaynaklı doldurulacak. Kurallar: packs/README.md
+schema_version: 1
+id: domates
+category: ekin
+names:
+  tr: Domates
+  en: Tomato
+status: draft
+summary: "TODO: kaynaklı doldurulacak. Balkonda saksıda domates yetiştirme."
+facts:
+  # Örnek biçim. Gerçek bir olgu eklendiğinde bu kayıt silinir.
+  - id: ornek-olgu
+    topic: ornek
+    statement: "TODO: kaynaklı doldurulacak (tek bir iddia, kendi cümlelerimizle)."
+    sources: [ornek-kaynak]
